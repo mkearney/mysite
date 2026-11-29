@@ -3,38 +3,35 @@
 # Everything about the site except posts and pages lives in this file.
 # Posts go in posts/, other pages (like About) go in pages/,
 # and images and files go in static/.
+# Replace each {placeholder} with your own text.
 # ---------------------------------------------------------------------------
 
-title = "Jane Doe"                  # your name: the big heading and page titles
-brand = "janedoe.com"               # text in the top-left corner
-author = "Jane Doe, Ph.D."          # used in the footer and page metadata
-role = "Senior Data Scientist at Example Co."
-description = "Jane Doe is a data scientist who works on forecasting and NLP, and builds side projects with public data."
+title = "{your name}"                   # the big heading and page titles
+brand = "{yourdomain.com}"              # text in the top-left corner
+author = "{your name}"                  # footer and page metadata
+role = "{your role}"
+description = "{one-sentence description of you, for search engines and link previews}"
 language = "en"
 
-# Where the site lives. When GitHub Actions publishes the site it fills this in
-# for you, so you only need it for a custom domain or a different host.
+# Where the site lives. GitHub Actions fills this in when it publishes,
+# so you only need it for a custom domain or a different host.
 base_url = "https://example.com/"
 
-avatar = "img/avatar.svg"           # a square image works best; it's shown as a circle
+avatar = "img/avatar.svg"               # a square image; shown as a circle
 favicon = "img/favicon.svg"
-share_image = ""                    # optional PNG or JPG for link previews, e.g. "img/share.png"
-copyright_start = 2019              # footer shows "© 2019–this year"
+share_image = ""                        # optional PNG or JPG for link previews
+# copyright_start = 2020                # footer shows "© 2020–this year" when set
 
 # The paragraph under your name. Markdown works here.
-intro = """
-I'm a data scientist. I build forecasting and language models at [Example Co.](https://example.com),
-and before that I taught statistics at a state university. On my own time I build things with
-public data and write about how they work.
-"""
+intro = "{brief description}"
 
 # The small rounded labels under the intro.
-focus = ["Forecasting", "Natural language processing", "Causal inference", "Data visualization"]
+focus = ["{focus area #1}", "{focus area #2}", "{focus area #3}", "{focus area #4}"]
 
 # Buttons under the intro. "primary = true" makes one green.
 [[buttons]]
-label = "Get in touch"
-url = "mailto:jane@example.com"
+label = "{primary button}"
+url = "#"
 primary = true
 
 [[buttons]]
@@ -65,99 +62,82 @@ section = "about"
 posts_on_home = 4
 projects_on_home = 4
 pager_size = 10
-writing_lede = "Notes on projects, data science, and whatever else I'm working on."
-build_future = true                 # publish posts dated in the future; false holds them until their date
+writing_lede = "{one line about your writing}"
+build_future = true                     # false holds future-dated posts until their date
 
 # Optional extras. Leave blank to turn off.
-cloudflare_token = ""               # Cloudflare Web Analytics beacon token
+cloudflare_token = ""                   # Cloudflare Web Analytics beacon token
 google_site_verification = ""
 
 # ---------------------------------------------------------------------------
-# Projects: shown as cards on the home page (first few) and on /projects/.
+# Projects: cards on the home page (first few) and on /projects/.
 # The first link is where the project's name points.
 # ---------------------------------------------------------------------------
 
 [projects_page]
-lede = "Things I've built, mostly on weekends, mostly with free public data."
-note = "These are sample projects. Replace them with yours in `site.toml`."
+lede = "{one line about your projects}"
+note = ""                               # optional Markdown shown under the cards
 
 [[projects]]
-name = "commute-cast"
-kind = "Forecasting"
-summary = "Predicts tomorrow's commute time for twelve cities from weather, school calendars, events, and transit alerts. Retrained nightly and scored against what actually happened."
-tags = ["Python", "Time series", "Transit"]
+name = "{project #1}"
+kind = "{project type}"
+summary = "{one or two sentences about project #1}"
+tags = ["{tag}", "{tag}", "{tag}"]
   [[projects.links]]
-  label = "Site"
-  url = "https://example.com/commute-cast"
+  label = "{link #1}"
+  url = "#"
   [[projects.links]]
-  label = "Code"
-  url = "https://github.com/"
+  label = "{link #2}"
+  url = "#"
 
 [[projects]]
-name = "minutes"
-kind = "AI agent"
-summary = "Reads every city council agenda in the county each week and writes a one-page brief of what's coming up, with links to the source documents."
-tags = ["LLMs", "Python", "Local news"]
+name = "{project #2}"
+kind = "{project type}"
+summary = "{one or two sentences about project #2}"
+tags = ["{tag}", "{tag}", "{tag}"]
   [[projects.links]]
-  label = "Code"
-  url = "https://github.com/"
+  label = "{link #1}"
+  url = "#"
   [[projects.links]]
-  label = "How it works"
-  url = "post/2026-11-27-how-posts-work/"
+  label = "{link #2}"
+  url = "#"
 
 [[projects]]
-name = "street-trees"
-kind = "Data viz"
-summary = "An interactive map of 680,000 street trees from city inventories, colored by species, with a chart of which neighborhoods get the most shade."
-tags = ["D3", "Maps", "Open data"]
+name = "{project #3}"
+kind = "{project type}"
+summary = "{one or two sentences about project #3}"
+tags = ["{tag}", "{tag}", "{tag}"]
   [[projects.links]]
-  label = "Site"
-  url = "https://example.com/street-trees"
+  label = "{link #1}"
+  url = "#"
   [[projects.links]]
-  label = "Code"
-  url = "https://github.com/"
+  label = "{link #2}"
+  url = "#"
 
 [[projects]]
-name = "tidyparse"
-kind = "R package"
-summary = "Turns messy survey exports into tidy data frames with one function call. Handles multi-select questions, skip logic, and the date formats nobody agreed on."
-tags = ["R", "Open source", "Surveys"]
+name = "{project #4}"
+kind = "{project type}"
+summary = "{one or two sentences about project #4}"
+tags = ["{tag}", "{tag}", "{tag}"]
   [[projects.links]]
-  label = "Code"
-  url = "https://github.com/"
-
-[[projects]]
-name = "this site"
-kind = "Template"
-summary = "The template this site is built from. Plain HTML and CSS, written by a Python script with no dependencies, published free on GitHub Pages."
-tags = ["Python", "HTML", "GitHub Pages"]
+  label = "{link #1}"
+  url = "#"
   [[projects.links]]
-  label = "Code"
-  url = "https://github.com/mkearney/mysite"
-  [[projects.links]]
-  label = "Start here"
-  url = "post/2026-11-29-start-here/"
+  label = "{link #2}"
+  url = "#"
 
 # ---------------------------------------------------------------------------
 # Footer links, in this order. An RSS link is added automatically.
 # ---------------------------------------------------------------------------
 
 [[social]]
-name = "Email"
-url = "mailto:jane@example.com"
+name = "{link #1}"
+url = "#"
 
 [[social]]
-name = "GitHub"
-url = "https://github.com/"
+name = "{link #2}"
+url = "#"
 
 [[social]]
-name = "Google Scholar"
-url = "https://scholar.google.com/"
-
-[[social]]
-name = "Bluesky"
-url = "https://bsky.app/"
-
-[[social]]
-name = "LinkedIn"
-url = "https://www.linkedin.com/"
+name = "{link #3}"
+url = "#"
