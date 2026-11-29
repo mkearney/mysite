@@ -6,7 +6,7 @@ A template for a personal website, styled like [mikewk.com](https://mikewk.com).
 
 Go to [github.com/mkearney/mysite](https://github.com/mkearney/mysite), click "Use this template," and choose "Create a new repository." Name it `yourusername.github.io`, using your GitHub username, and the site will live at that address. Any other name works, but the site ends up at `yourusername.github.io/reponame` instead.
 
-In your new repo, go to Settings, then Pages, and set Source to "GitHub Actions." The Actions tab will show one failed build from before hosting was on. Ignore it.
+Wait a minute while GitHub builds the site into a branch called `gh-pages`. Then go to Settings, then Pages. Under Source, pick "Deploy from a branch," choose `gh-pages`, and click Save.
 
 Open `site.toml`, click the pencil icon, and replace every `{placeholder}` (braces included) with your own text. Click "Commit changes" to save. Each commit rebuilds the site in about a minute, and then it's live.
 
