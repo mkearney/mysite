@@ -29,7 +29,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir -p _site
-          cp -r index.html content.js favicon.svg .nojekyll css js _site/
+          cp -r index.html 404.html favicon.svg .nojekyll css js assets work _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#fbfaf7">
+  <title>Tidal, Juniper Vale</title>
+  <meta name="description" content="A weather app that reads like a tide chart.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tidal, Juniper Vale">
+  <meta property="og:description" content="A weather app that reads like a tide chart.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/site.js" defer></script>
+  <!-- Supporting browsers load a case study the moment you hover its link. -->
+  <script type="speculationrules">{"prerender": [{"where": {"selector_matches": "a[href$='.html']"}, "eagerness": "moderate"}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap top">
+    <a class="top__name" href="../">Juniper Vale</a>
+    <nav class="top__nav" aria-label="Main">
+      <a href="../#work">Work</a>
+      <a href="../#about">About</a>
+      <a href="../#writing">Writing</a>
+      <a href="../#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <header class="case-head">
+      <p class="crumb"><a class="link" href="../#work">Work</a> / 01</p>
+      <h1 class="case-title">Tidal</h1>
+      <p class="case-lede">A weather app that reads like a tide chart.</p>
+      <dl class="facts">
+        <div><dt>Client</dt><dd>Halyard</dd></div>
+        <div><dt>Year</dt><dd>2026</dd></div>
+        <div><dt>Role</dt><dd>Design lead, prototyping</dd></div>
+        <div><dt>Stack</dt><dd>SwiftUI, Metal, Figma</dd></div>
+      </dl>
+    </header>
+
+    <figure class="case-cover">
+      <img src="../assets/work/tidal.svg" alt="A smooth curve showing 48 hours of weather, with a scrubber set to 17:00." width="1600" height="1000" fetchpriority="high">
+    </figure>
+
+    <section class="section" aria-labelledby="story">
+      <h2 class="section__label" id="story">The work</h2>
+      <div class="section__body">
+        <div class="prose">
+          <p>Most weather apps give you a number. Tidal gives you a shape. We plotted the next 48 hours as one continuous curve you can scrub with your thumb, so “will it rain at five” takes one glance instead of four taps.</p>
+          <p>I prototyped eleven versions of the scrubber before anyone opened Figma. The winning one has a little resistance at each hour, like the dial on an old radio. Testers kept playing with it after the session ended, which is the only metric I fully trust.</p>
+        </div>
+        <ul class="figures">
+          <li><p class="big">61%</p><p class="small">still open it daily after 30 days</p></li>
+          <li><p class="big">4.8</p><p class="small">average rating across 22,000 reviews</p></li>
+          <li><p class="big">14</p><p class="small">countries where it was an editor’s pick</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="next-label">
+      <h2 class="section__label" id="next-label">Next project</h2>
+      <div class="section__body">
+        <a class="next" href="ledger-of-light.html"><span class="next__title">Ledger of Light</span><span class="muted">Lisbon Energy Week, 2025 →</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="foot">
+      <span>© 2026 Juniper Vale</span>
+      <span>Set in Newsreader and Inter. Written by hand, no framework.</span>
+    </div>
+  </footer>
+</body>
+</html>

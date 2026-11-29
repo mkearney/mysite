@@ -1,81 +1,166 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Portfolio</title>
-  <meta name="description" content="">
-  <meta name="theme-color" content="#f6f3ee">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#fbfaf7">
+  <title>Juniper Vale, designer and engineer</title>
+  <meta name="description" content="Juniper Vale designs and builds software that feels like an object. Independent, based in Lisbon.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Portfolio">
-  <meta property="og:description" content="">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="Juniper Vale, designer and engineer">
+  <meta property="og:description" content="Juniper Vale designs and builds software that feels like an object. Independent, based in Lisbon.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap">
   <link rel="stylesheet" href="css/style.css">
-
-  <script>
-    // Light by default. A visitor's own choice (from the toggle) wins. Set before first paint.
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem("theme"); } catch (e) {}
-      if (t !== "dark") t = "light";
-      document.documentElement.dataset.theme = t;
-      document.documentElement.classList.add("js");
-    })();
-  </script>
-  <script type="module" src="js/main.js"></script>
+  <script src="js/site.js" defer></script>
+  <!-- Supporting browsers load a case study the moment you hover its link. -->
+  <script type="speculationrules">{"prerender": [{"where": {"selector_matches": "a[href$='.html']"}, "eagerness": "moderate"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Juniper Vale", "jobTitle": "Designer and engineer", "email": "mailto:hello@example.com", "address": {"@type": "PostalAddress", "addressLocality": "Lisbon", "addressCountry": "Portugal"}, "sameAs": ["https://github.com/", "https://www.linkedin.com/", "https://www.are.na/"]}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <header class="wrap top">
+    <a class="top__name" href="./">Juniper Vale</a>
+    <nav class="top__nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#writing">Writing</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-  <div class="loader" aria-hidden="true">
-    <div class="loader__inner">
-      <div class="loader__name"></div>
-      <div class="loader__count"><span>000</span></div>
+  <main id="main" class="wrap">
+    <section class="intro" aria-label="Introduction">
+      <h1 class="intro__statement">I design and build software that feels like an object. Something you want to pick&nbsp;up, turn over, and use again tomorrow.</h1>
+      <dl class="facts">
+        <div><dt>Now</dt><dd>Independent, since 2024</dd></div>
+        <div><dt>Before</dt><dd>Lumen &amp; Grain, Oddfellow Studio</dd></div>
+        <div><dt>Based in</dt><dd>Lisbon, <span data-time data-tz="Europe/Lisbon">Portugal</span></dd></div>
+        <div><dt>Status</dt><dd class="status">Booking spring 2027</dd></div>
+      </dl>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-label">
+      <h2 class="section__label" id="work-label">Selected work</h2>
+      <div class="section__body">
+        <ul class="work">
+          <li>
+            <a class="project" href="work/tidal.html">
+              <img src="assets/work/tidal.svg" alt="A smooth curve showing 48 hours of weather, with a scrubber set to 17:00." width="1600" height="1000" fetchpriority="high">
+              <div class="project__cap">
+                <h3 class="project__title">Tidal</h3>
+                <span class="project__meta">Halyard, 2026</span>
+              </div>
+              <p class="project__summary">A weather app that reads like a tide chart.</p>
+            </a>
+          </li>
+          <li>
+            <a class="project" href="work/ledger-of-light.html">
+              <img src="assets/work/ledger-of-light.svg" alt="A dark grid of dots, with warm amber clusters where neighborhoods use the most power." width="1600" height="1000" loading="lazy">
+              <div class="project__cap">
+                <h3 class="project__title">Ledger of Light</h3>
+                <span class="project__meta">Lisbon Energy Week, 2025</span>
+              </div>
+              <p class="project__summary">A public wall that turns a city’s power use into 4,096 points of light.</p>
+            </a>
+          </li>
+          <li>
+            <a class="project" href="work/parcel.html">
+              <img src="assets/work/parcel.svg" alt="Interface components on a sage background: a delivery list, six blue swatches, buttons, and a tap-target spec." width="1600" height="1000" loading="lazy">
+              <div class="project__cap">
+                <h3 class="project__title">Parcel</h3>
+                <span class="project__meta">Parcelway, 2024</span>
+              </div>
+              <p class="project__summary">A design system for 9,000 delivery drivers and very little patience.</p>
+            </a>
+          </li>
+          <li>
+            <a class="project" href="work/murmur.html">
+              <img src="assets/work/murmur.svg" alt="An episode’s waveform wrapped into a ring around a dark circle labeled Ep. 214." width="1600" height="1000" loading="lazy">
+              <div class="project__cap">
+                <h3 class="project__title">Murmur</h3>
+                <span class="project__meta">Murmur Audio, 2023</span>
+              </div>
+              <p class="project__summary">An identity for a podcast network that redraws itself every episode.</p>
+            </a>
+          </li>
+          <li>
+            <a class="project" href="work/field-notes.html">
+              <img src="assets/work/field-notes.svg" alt="A contour map with a dashed walking route and four numbered sample sites." width="1600" height="1000" loading="lazy">
+              <div class="project__cap">
+                <h3 class="project__title">Field Notes</h3>
+                <span class="project__meta">Herbarium Collective, 2022</span>
+              </div>
+              <p class="project__summary">An offline-first notebook for botanists who work where the signal doesn’t.</p>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-label">
+      <h2 class="section__label" id="about-label">About</h2>
+      <div class="section__body">
+        <div class="prose">
+          <p>I’ve spent twelve years making software that people use on purpose. My work sits between design and engineering, which mostly means I prototype the thing instead of describing it in a meeting.</p>
+          <p>I care about how an interface responds to a clumsy thumb, how it behaves on a bad connection at 11pm, and whether it still makes sense a year later. Good tools feel obvious. Getting there takes a lot of unobvious work.</p>
+        </div>
+        <h3 class="subhead">Experience</h3>
+        <ol class="rows">
+          <li><span class="when">2024 – Now</span><span class="what">Independent</span><span class="where">Studio of one</span></li>
+          <li><span class="when">2020 – 2024</span><span class="what">Design Engineer</span><span class="where">Lumen &amp; Grain</span></li>
+          <li><span class="when">2017 – 2020</span><span class="what">Interaction Designer</span><span class="where">Oddfellow Studio</span></li>
+          <li><span class="when">2014 – 2017</span><span class="what">Front-end Developer</span><span class="where">Meridian Bank</span></li>
+        </ol>
+        <h3 class="subhead">Clients</h3>
+        <ul class="clients">
+          <li>Halyard</li>
+          <li>Parcelway</li>
+          <li>Murmur Audio</li>
+          <li>Herbarium Collective</li>
+          <li>Lisbon Energy Week</li>
+          <li>Northfield Museum</li>
+          <li>Common Ground</li>
+          <li>Ostra</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="writing" aria-labelledby="writing-label">
+      <h2 class="section__label" id="writing-label">Writing</h2>
+      <div class="section__body">
+        <ul class="posts">
+          <li><a href="#"><span class="title">Springs, not curves: a practical guide to UI motion</span><span class="date">Mar 2026</span></a></li>
+          <li><a href="#"><span class="title">Your loading spinner should be 400 milliseconds slower</span><span class="date">Jan 2026</span></a></li>
+          <li><a href="#"><span class="title">Everything I know about variable fonts, ranked by usefulness</span><span class="date">Oct 2025</span></a></li>
+          <li><a href="#"><span class="title">We deleted our design system and shipped faster</span><span class="date">Jun 2025</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-label">
+      <h2 class="section__label" id="contact-label">Contact</h2>
+      <div class="section__body">
+        <p class="contact__lede">I take on a handful of projects a year. Tell me what you’re making and what’s keeping you up at night. I reply within two days.</p>
+        <a class="contact__email" href="mailto:hello@example.com">hello@example.com</a>
+        <div class="contact__row">
+          <button class="copy" type="button" data-copy="hello@example.com" hidden>Copy address</button>
+        <a class="link" href="https://github.com/" rel="me">GitHub</a>
+        <a class="link" href="https://www.linkedin.com/" rel="me">LinkedIn</a>
+        <a class="link" href="https://www.are.na/" rel="me">Are.na</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="foot">
+      <span>© 2026 Juniper Vale</span>
+      <span>Set in Newsreader and Inter. Written by hand, no framework.</span>
     </div>
-    <div class="loader__bar"><i></i></div>
-  </div>
-
-  <div class="progress" aria-hidden="true"><i></i></div>
-
-  <div class="cursor" aria-hidden="true">
-    <div class="cursor__ring"><span class="cursor__label"></span></div>
-    <div class="cursor__dot"></div>
-  </div>
-
-  <header class="nav" data-nav></header>
-
-  <div class="hud" aria-hidden="true">
-    <div class="hud__section"><span class="hud__num">00</span><span class="hud__label">Index</span></div>
-  </div>
-
-  <div class="page">
-    <main id="main">
-      <section class="hero" id="top" data-section="00" data-label="Index"></section>
-      <section class="marquee" aria-label="Disciplines"></section>
-      <section class="manifesto" id="about" data-section="01" data-label="About"></section>
-      <section class="work" id="work" data-section="02" data-label="Selected work"></section>
-      <section class="bento" id="studio" data-section="03" data-label="Studio"></section>
-      <section class="timeline" id="experience" data-section="04" data-label="Experience"></section>
-      <section class="quotes" aria-label="Kind words" data-section="05" data-label="Kind words"></section>
-      <section class="notes" id="notes" data-section="06" data-label="Notes"></section>
-    </main>
-    <footer class="footer" id="contact" data-section="07" data-label="Contact"></footer>
-  </div>
-
-  <div class="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden></div>
-  <div class="palette" role="dialog" aria-modal="true" aria-label="Command menu" hidden></div>
-  <div class="peek" aria-hidden="true"><canvas></canvas><p></p></div>
-  <div class="toast" role="status" aria-live="polite"></div>
-
-  <noscript>
-    <div class="noscript">
-      <p>This site is mostly JavaScript and good intentions. The content lives in <code>content.js</code>.</p>
-    </div>
-  </noscript>
+  </footer>
 </body>
 </html>
