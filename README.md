@@ -1,38 +1,58 @@
 # mysite
 
-A quiet, light portfolio template for one person. It's plain HTML and CSS: a home page, a page per project, and a 404. There's no framework, no build step, and nothing moves. The only script shows the local time and adds a "Copy address" button, and the site works fine without it.
+A template for a personal site with a home page, projects, writing, and an About page. It's the same design and layout as [mikewk.com](https://mikewk.com), without Hugo or R. A Python script with no dependencies turns a settings file and a folder of Markdown posts into plain HTML. GitHub Pages hosts it for free.
 
-The home page, stylesheet, and script add up to about 20 kilobytes before images.
-
-The person on it, Juniper Vale, doesn't exist. Neither do the clients. Replace them with yourself.
-
-## Run it
-
-```sh
-python3 -m http.server 8000
-# then open http://localhost:8000
-```
-
-Opening `index.html` straight from disk also works. The server just makes links behave the way they will online.
+The live demo uses a made-up person named Jane Doe. The sample posts are the template's documentation, so reading the demo site is a decent way to learn how it works.
 
 ## Make it yours
 
-The words live in the HTML. Edit `index.html` for the home page and the files in `work/` for each project. Each project page is self-contained. To add one, copy `work/tidal.html`, change the text, and add a matching entry to the work list in `index.html`.
+You need Python 3.12 or newer and a GitHub account.
 
-The covers in `assets/work/` are placeholder drawings saved as SVG. Replace them with your own images at 16:10 (1600 × 1000 works well) and update the `src` and `alt` in the HTML. Write the `alt` text as if you were describing the image to someone on the phone.
+1. Click **Use this template** on GitHub (or fork the repo), then clone your copy.
+2. Run `python3 build.py --serve` and open `http://localhost:8000`. The site rebuilds every time you save a file.
+3. Edit `site.toml`. It holds your name, the line under it, the intro, the labels and buttons under the intro, the menu, the project cards, and the footer links. Each setting has a comment.
+4. Put your photo in `static/img/` and point `avatar` in `site.toml` at it.
+5. Rewrite `pages/about.md`.
+6. Delete the sample posts in `posts/` and write your own.
+7. Turn on Pages (below) and push.
 
-The look is set by a handful of variables at the top of `css/style.css`: paper, ink, three grays, a rule color, and one accent. Fonts are Newsreader and Inter from Google Fonts. To change them, edit the `<link>` in each page's `<head>` and the `--serif` and `--sans` variables.
+## Where things live
 
-The header and footer are repeated on every page. If you change one, change them all. With seven files that's a two-minute job, and it's the price of having no build step.
+| Path | What's there |
+| --- | --- |
+| `site.toml` | All settings and short content: name, intro, buttons, menu, projects, links |
+| `posts/` | Blog posts in Markdown. A post with images can be a folder with an `index.md` |
+| `pages/` | Other pages in Markdown. `pages/about.md` becomes `/about/` |
+| `static/` | Copied to the site as is: CSS, JS, images, PDFs, a `CNAME` file |
+| `static/css/main.css` | The whole design. Colors and fonts are variables at the top |
+| `build.py` | The build script and the page layouts |
+| `_site/` | The built site (generated, not committed) |
 
-## Things it does without trying to impress you
+## Posts
 
-Every page is real HTML, so search engines and screen readers get the full content. Images have their dimensions set, so nothing jumps while the page loads. In browsers that support speculation rules, hovering a project link loads the page in the background, so clicking it feels instant. The home page includes structured data that tells search engines who you are. There's a skip link, visible keyboard focus, and a print stylesheet that spells out link addresses.
+A post starts with a few settings:
+
+```yaml
+---
+title: "How posts work"
+date: 2026-11-27
+tags: [Template, Writing]
+---
+```
+
+Optional settings: `draft: true` keeps a post off the site, `summary:` replaces the automatic summary, `cover:` sets the image for link previews, and `math: true` loads MathJax. Code blocks are highlighted when you name the language. Tables, quotes, nested lists, and raw HTML all work. The [How posts work](posts/2026-11-27-how-posts-work/index.md) sample shows each one.
+
+The build also writes tag pages, an RSS feed at `/index.xml`, a sitemap, `robots.txt`, and a 404 page.
 
 ## Publish on GitHub Pages
 
-`.github/workflows/pages.yml` publishes the site whenever you push to `main`. It copies the files into a bundle and hands it to Pages. There's nothing to build.
+`.github/workflows/pages.yml` builds and publishes the site on every push to `main`. Two one-time settings:
 
-The first time, set Settings → Pages → Source to "GitHub Actions." Also make `main` the default branch under Settings → General, because Pages only accepts deploys from the default branch. After that, every push to `main` goes live in about a minute at `https://<username>.github.io/<repo>/`.
+1. **Settings → Pages → Source:** GitHub Actions.
+2. **Settings → General → Default branch:** `main`. Pages only deploys from the default branch.
 
-`404.html` uses absolute links that include the repo name (`/mysite/`), because GitHub serves it from whatever broken address the visitor typed. If you rename the repo, update those links.
+The workflow asks GitHub for the site's address and passes it to the build, so links work at `you.github.io/repo/` without editing `site.toml`. For a custom domain, put a `CNAME` file in `static/` and follow the [publishing post](posts/2026-11-28-publish.md).
+
+## Differences from mikewk.com
+
+The design and page structure match. The plumbing is simpler. There's one settings file instead of `config.toml` plus `data/projects.toml`. Posts are plain Markdown, since there's no R Markdown or blogdown step. Highlighting comes from a CDN instead of a bundled copy. The Markdown converter in `build.py` covers what blog posts use, but it isn't a full CommonMark implementation. If you hit something it doesn't handle, write that bit in HTML.
