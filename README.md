@@ -57,4 +57,4 @@ The site opens in light mode for everyone. The sun button in the corner, the `T`
 
 `.github/workflows/pages.yml` deploys the site every time you push to `main`. It copies the static files into an artifact and hands them to Pages. There's nothing to build.
 
-The first time, go to Settings → Pages and set Source to "GitHub Actions." The workflow tries to turn Pages on by itself, but GitHub doesn't always allow that. After that, every push to `main` goes live in about a minute at `https://<your-username>.github.io/<repo-name>/`. All paths in the site are relative, so it works under a subfolder like that.
+The first time, go to Settings → Pages and set Source to "GitHub Actions," then re-run the workflow from the Actions tab. The workflow can't turn Pages on by itself, because GitHub doesn't give its token that permission. After that, every push to `main` goes live in about a minute at `https://<your-username>.github.io/<repo-name>/`. All paths in the site are relative, so it works under a subfolder like that.

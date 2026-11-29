@@ -23,9 +23,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      # Needs Settings > Pages > Source set to "GitHub Actions" once. The
+      # workflow's own token isn't allowed to turn Pages on.
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - name: Collect site files
         run: |
           mkdir -p _site
