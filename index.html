@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Portfolio</title>
+  <meta name="description" content="">
+  <meta name="theme-color" content="#121214">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Portfolio">
+  <meta property="og:description" content="">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script>
+    // Set theme before first paint so there's no flash.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.dataset.theme = t;
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <div class="loader__name"></div>
+      <div class="loader__count"><span>000</span></div>
+    </div>
+    <div class="loader__bar"><i></i></div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><i></i></div>
+
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor__ring"><span class="cursor__label"></span></div>
+    <div class="cursor__dot"></div>
+  </div>
+
+  <header class="nav" data-nav></header>
+
+  <div class="hud" aria-hidden="true">
+    <div class="hud__section"><span class="hud__num">00</span><span class="hud__label">Index</span></div>
+  </div>
+  <button class="hue-dial" type="button" aria-label="Shuffle accent color" data-cursor="Shuffle">
+    <span class="hue-dial__ring"></span><span class="hue-dial__dot"></span>
+  </button>
+
+  <div class="page">
+    <main id="main">
+      <section class="hero" id="top" data-section="00" data-label="Index"></section>
+      <section class="marquee" aria-label="Disciplines"></section>
+      <section class="manifesto" id="about" data-section="01" data-label="About"></section>
+      <section class="work" id="work" data-section="02" data-label="Selected work"></section>
+      <section class="bento" id="studio" data-section="03" data-label="Studio"></section>
+      <section class="timeline" id="experience" data-section="04" data-label="Experience"></section>
+      <section class="quotes" aria-label="Kind words" data-section="05" data-label="Kind words"></section>
+      <section class="notes" id="notes" data-section="06" data-label="Notes"></section>
+    </main>
+    <footer class="footer" id="contact" data-section="07" data-label="Contact"></footer>
+  </div>
+
+  <div class="case" role="dialog" aria-modal="true" aria-labelledby="case-title" hidden></div>
+  <div class="palette" role="dialog" aria-modal="true" aria-label="Command menu" hidden></div>
+  <div class="peek" aria-hidden="true"><canvas></canvas><p></p></div>
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">
+      <p>This site is mostly JavaScript and good intentions. The content lives in <code>content.js</code>.</p>
+    </div>
+  </noscript>
+</body>
+</html>
