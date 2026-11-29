@@ -188,7 +188,7 @@ export function initHero() {
     const h = state.hue;
     const light = state.theme === "light";
     const c = light
-      ? { bg: oklch(0.965, 0.008, 85), deep: oklch(0.95, 0.015, h), a: oklch(0.82, 0.1, h), a2: oklch(0.8, 0.12, h - 40), hi: oklch(1, 0, 0) }
+      ? { bg: oklch(0.972, 0.006, 85), deep: oklch(0.955, 0.01, h), a: oklch(0.85, 0.075, h), a2: oklch(0.86, 0.07, h - 50), hi: oklch(1, 0, 0) }
       : { bg: oklch(0.155, 0.006, h), deep: oklch(0.13, 0.02, h), a: oklch(0.58, 0.16, h), a2: oklch(0.6, 0.15, h - 40), hi: oklch(0.96, 0.05, h + 10) };
     gl.uniform3fv(U.uBg, c.bg);
     gl.uniform3fv(U.uDeep, c.deep);

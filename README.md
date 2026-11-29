@@ -1,6 +1,6 @@
 # mysite
 
-A portfolio template for one person. It has a WebGL hero you can press with your cursor, stacked project cards that open into case studies, a command menu, and a footer that slides out from under the page. There's no framework, no build step, and no `node_modules`. It's about 3,000 lines of HTML, CSS, and JavaScript you can read in an afternoon.
+A light, minimal portfolio template for one person. It has a WebGL hero that looks like pearl-colored silk and dents when you move your cursor over it, stacked project cards that open into case studies, a command menu, and a footer that slides out from under the page. There's no framework, no build step, and no `node_modules`. It's about 3,000 lines of HTML, CSS, and JavaScript you can read in an afternoon.
 
 The person on it, Juniper Vale, doesn't exist. Neither do the clients. Replace them with yourself.
 
@@ -17,7 +17,7 @@ python3 -m http.server 8000
 
 Almost everything a visitor reads lives in `content.js`: your name, role, location, projects, stats, experience, testimonials, notes, and links. Edit it and refresh. Text is escaped before it hits the page, so quotes and ampersands are fine. In headings, `*word*` turns into an italic serif accent.
 
-The whole color scheme comes from one number. Set `hue` in `content.js` to anything from 0 to 360 and every color on the page follows, including the shader. Visitors can cycle through `huePresets` with the button in the bottom-right corner or by pressing `H`. Their choice is remembered in their browser.
+The whole color scheme comes from one number. Set `hue` in `content.js` to anything from 0 to 360 and every color on the page follows, including the shader. Visitors can cycle through `huePresets` by pressing `H` or from the command menu. Their choice is remembered in their browser.
 
 Projects don't need images. Each one gets procedural cover art from its `style` (`flow`, `topo`, `grid`, `orbit`, or `bars`), its `hue`, and its `slug`, which seeds the randomness. The art is stable between visits. When you have real screenshots, swap the `<canvas data-art>` in `js/render.js` for an `<img>`.
 
@@ -29,7 +29,7 @@ Fonts are Geist, Geist Mono, and Instrument Serif from Google Fonts. Change the 
 | --- | --- |
 | `content.js` | All the words. Start here. |
 | `index.html` | Page skeleton, fonts, and an inline script that sets the theme before first paint |
-| `css/style.css` | Everything visual. Colors are OKLCH tokens at the top, with light and dark sets. |
+| `css/style.css` | Everything visual. Colors are OKLCH tokens at the top. Light is the default; dark lives under `[data-theme="dark"]`. |
 | `js/main.js` | Boots each module in order |
 | `js/render.js` | Turns `content.js` into markup |
 | `js/hero.js` | The silk shader (WebGL2) and the letters that get heavier near your cursor. Also the clocks. |
@@ -49,6 +49,12 @@ The site respects `prefers-reduced-motion`. With it on, the loader and smooth sc
 
 If WebGL2 isn't available, the hero falls back to a CSS gradient. View Transitions are used where the browser supports them. Elsewhere the theme switch and case studies still work, just without the wipe and the morph.
 
+## Light and dark
+
+The site opens in light mode for everyone. The sun button in the corner, the `T` key, and the command menu switch to dark, and that choice is remembered. To make dark the default, change the inline script in `index.html`.
+
 ## Publish on GitHub Pages
 
-Push to GitHub, then go to Settings → Pages and set the source to "Deploy from a branch," using your default branch and the root folder. It's a static site, so there's nothing to build. The `.nojekyll` file tells Pages to serve the files as they are.
+`.github/workflows/pages.yml` deploys the site every time you push to `main`. It copies the static files into an artifact and hands them to Pages. There's nothing to build.
+
+The first time, go to Settings → Pages and set Source to "GitHub Actions." The workflow tries to turn Pages on by itself, but GitHub doesn't always allow that. After that, every push to `main` goes live in about a minute at `https://<your-username>.github.io/<repo-name>/`. All paths in the site are relative, so it works under a subfolder like that.

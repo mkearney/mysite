@@ -82,11 +82,11 @@ export function render(site) {
     </div>`;
 
   // Marquee
-  const items = (cls) =>
-    site.marquee.map((m) => `<span class="${cls}">${esc(m)}</span><span class="marquee__star" aria-hidden="true">✳</span>`).join("");
   $(".marquee").innerHTML = `
-    <div class="marquee__row" data-dir="-1"><div class="marquee__track">${items("m-sans").repeat(3)}</div></div>
-    <div class="marquee__row marquee__row--alt" data-dir="1"><div class="marquee__track">${items("m-serif").repeat(3)}</div></div>`;
+    <div class="marquee__row" data-dir="-1"><div class="marquee__track">${site.marquee
+      .map((m, i) => `<span class="${i % 2 ? "m-serif" : "m-sans"}">${esc(m)}</span><span class="marquee__star" aria-hidden="true">✳</span>`)
+      .join("")
+      .repeat(3)}</div></div>`;
 
   // Manifesto
   $(".manifesto").innerHTML = `

@@ -27,7 +27,7 @@ export function initTheme() {
     root.dataset.theme = t;
     state.theme = t;
     store.set("theme", t);
-    $('meta[name="theme-color"]').content = t === "light" ? "#f3f0ea" : "#121214";
+    $('meta[name="theme-color"]').content = t === "light" ? "#f6f3ee" : "#121214";
     emit("theme", t);
   };
   const toggle = (e) => {
@@ -87,7 +87,7 @@ export function initHue(site) {
     },
     party(sec = 3.5) { spin = sec; },
   };
-  $(".hue-dial").addEventListener("click", api.next);
+  $(".hue-dial")?.addEventListener("click", api.next);
   return api;
 }
 
